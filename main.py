@@ -1,6 +1,8 @@
 from flask import Flask
-from flask import render_template
+from flask import render_template, redirect, url_for
+from flask import request
 from datetime import datetime
+
 
 
 app = Flask(__name__)
@@ -34,3 +36,18 @@ def show_news_item(id):
                            id=news_item['id'],
                            title=news_item['title'],
                            body=news_item['body'])
+
+@app.route('/news/create/', methods=['POST'])
+def create_news_item():
+    item = new_news_item(request.form['title'],
+                         request.form['body'])
+    news_items[item['id']] = item
+    return ''
+
+def new_news_item(title, body):
+    new_id = max(news_items.keys()) + 1
+    return {
+        'id': new_id,
+        'title': title,
+        'body': body
+    }
